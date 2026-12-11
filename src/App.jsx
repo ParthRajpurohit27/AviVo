@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import HeaderBar from './components/HeaderBar'
 import JourneyMap from './components/JourneyMap'
 import LessonPlayer from './components/LessonPlayer'
@@ -33,6 +33,8 @@ export default function App() {
   const [activeLesson, setActiveLesson] = useState(null)
   const [soundOn, setSoundOn] = useState(() => getSoundEnabled())
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null)
+  const [cloudSync, setCloudSync] = useState({ status: 'idle', error: '' })
+  const readyToSyncRef = useRef(false)
 
   const { worlds, lessons: allLessons } = useMemo(
     () => getCurriculumForLanguage(progress.active_language),
@@ -84,7 +86,9 @@ export default function App() {
     const applyUserSession = async (sessionUser) => {
       if (!active) return
       if (!sessionUser) {
+        readyToSyncRef.current = false
         setUser(null)
+        setCloudSync({ status: 'idle', error: '' })
         return
       }
       const mapped = {
@@ -98,6 +102,7 @@ export default function App() {
         isDemo: false,
       }
       setUser(mapped)
+      setCloudSync({ status: 'syncing', error: '' })
 
       const cloud = await fetchCloudProgress(sessionUser.id)
       const local = loadLocalProgress()
@@ -108,7 +113,13 @@ export default function App() {
       if (active) {
         setProgress(merged)
         saveLocalProgress(merged)
-        await syncCloudProgress(sessionUser.id, merged)
+        const res = await syncCloudProgress(sessionUser.id, merged)
+        readyToSyncRef.current = true
+        setCloudSync(
+          res.ok
+            ? { status: 'synced', error: '' }
+            : { status: 'error', error: res.error || 'Could not save to Supabase' }
+        )
       }
     }
 
@@ -126,15 +137,44 @@ export default function App() {
     }
   }, [])
 
+  // Automatically sync every progress update to Supabase once session merge completes
+  useEffect(() => {
+    if (!user || user.isDemo || !isSupabaseConfigured || !readyToSyncRef.current) return
+    let cancelled = false
+    const timer = setTimeout(async () => {
+      setCloudSync((prev) => ({ ...prev, status: 'syncing' }))
+      const res = await syncCloudProgress(user.id, progress)
+      if (!cancelled) {
+        setCloudSync(
+          res.ok
+            ? { status: 'synced', error: '' }
+            : { status: 'error', error: res.error || 'Sync failed' }
+        )
+      }
+    }, 350)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [progress, user])
+
   const persistUpdate = (updater) => {
     setProgress((prev) => {
       const next = typeof updater === 'function' ? updater(prev) : updater
       saveLocalProgress(next)
-      if (user && !user.isDemo && isSupabaseConfigured) {
-        syncCloudProgress(user.id, next)
-      }
       return next
     })
+  }
+
+  const handleManualSync = async () => {
+    if (!user || user.isDemo || !isSupabaseConfigured) return
+    setCloudSync({ status: 'syncing', error: '' })
+    const res = await syncCloudProgress(user.id, progress)
+    setCloudSync(
+      res.ok
+        ? { status: 'synced', error: '' }
+        : { status: 'error', error: res.error || 'Sync failed' }
+    )
   }
 
   const handleDeductHeart = () => {
@@ -316,6 +356,8 @@ export default function App() {
         onClose={() => setAuthOpen(false)}
         user={user}
         progress={progress}
+        cloudSync={cloudSync}
+        onManualSync={handleManualSync}
         onDemoLogin={handleDemoLogin}
         onSignOut={handleSignOut}
       />

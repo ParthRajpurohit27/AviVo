@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, Mail, Lock, User, Sparkles, LogOut, Cloud, HardDrive } from 'lucide-react'
+import { X, Mail, Lock, User, Sparkles, LogOut, Cloud, HardDrive, RefreshCw } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import { playTapClick } from '../utils/soundFx'
 
@@ -9,6 +9,8 @@ export default function AuthModal({
   onClose,
   user,
   progress,
+  cloudSync = { status: 'idle', error: '' },
+  onManualSync,
   onDemoLogin,
   onSignOut,
 }) {
@@ -140,16 +142,51 @@ export default function AuthModal({
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/15 px-3 py-1 text-[11px] font-semibold text-violet-200">
                   {isSupabaseConfigured && !user.isDemo ? (
                     <>
-                      <Cloud className="h-3.5 w-3.5 text-emerald-400" />
-                      <span>Supabase Cloud Sync Active</span>
+                      <Cloud
+                        className={`h-3.5 w-3.5 ${
+                          cloudSync.status === 'error' ? 'text-rose-400' : 'text-emerald-400'
+                        }`}
+                      />
+                      <span>
+                        {cloudSync.status === 'syncing'
+                          ? 'Syncing to Supabase...'
+                          : cloudSync.status === 'error'
+                            ? 'Cloud Sync Error'
+                            : 'Synced to Supabase Cloud'}
+                      </span>
                     </>
                   ) : (
                     <>
                       <HardDrive className="h-3.5 w-3.5 text-amber-300" />
-                      <span>Local Demo Mode (Progress Saved on Device)</span>
+                      <span>Local Demo Mode (No .env Supabase keys)</span>
                     </>
                   )}
                 </div>
+
+                {isSupabaseConfigured && !user.isDemo && cloudSync.status === 'error' && (
+                  <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-left text-[11px] text-rose-200">
+                    <div>{cloudSync.error}</div>
+                    <div className="mt-1 text-rose-200/80">
+                      Make sure you ran the <code>user_progress</code> SQL in Supabase Dashboard.
+                    </div>
+                  </div>
+                )}
+
+                {isSupabaseConfigured && !user.isDemo && onManualSync && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTapClick()
+                      onManualSync()
+                    }}
+                    className="mx-auto inline-flex items-center gap-1.5 rounded-lg border border-violet-400/25 bg-white/5 px-3 py-1 text-[11px] font-semibold text-violet-200 hover:bg-white/10"
+                  >
+                    <RefreshCw
+                      className={`h-3 w-3 ${cloudSync.status === 'syncing' ? 'animate-spin' : ''}`}
+                    />
+                    <span>Sync Now</span>
+                  </button>
+                )}
 
                 <div className="grid grid-cols-3 gap-2 pt-2 text-center">
                   <div className="rounded-xl border border-white/10 bg-black/30 p-3">
@@ -204,7 +241,7 @@ export default function AuthModal({
                   ) : (
                     <>
                       <HardDrive className="h-3 w-3 text-amber-300" />
-                      <span>Seamless Local/Demo Mode Active</span>
+                      <span>Local Mode (.env Supabase keys not set yet)</span>
                     </>
                   )}
                 </div>

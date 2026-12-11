@@ -208,6 +208,15 @@ export async function syncCloudProgress(userId, progress) {
   })
 
   if (error) {
+    // Fallback if user created the table earlier without learner_stats column
+    if (error.message && error.message.toLowerCase().includes('learner_stats')) {
+      const { learner_stats: _ignored, ...legacyPayload } = payload
+      const retry = await supabase.from('user_progress').upsert(legacyPayload, {
+        onConflict: 'user_id',
+      })
+      if (!retry.error) return { ok: true, warning: 'Saved without learner_stats column' }
+      return { ok: false, error: retry.error.message }
+    }
     console.warn('Cloud sync skipped:', error.message)
     return { ok: false, error: error.message }
   }
