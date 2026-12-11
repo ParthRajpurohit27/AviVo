@@ -1,0 +1,43 @@
+// Multi-language registry so new language packs can plug right in later
+export const SUPPORTED_LANGUAGES = [
+  {
+    id: 'bengali',
+    name: 'Bengali',
+    nativeName: 'বাংলা',
+    badge: 'Active',
+    status: 'live',
+    bridgeFrom: 'Hindi / Hinglish',
+    tagline: 'Conversational Kolkata & WhatsApp Bengali',
+    accent: 'from-violet-500 to-indigo-500',
+  },
+  {
+    id: 'marathi',
+    name: 'Marathi',
+    nativeName: 'मराठी',
+    badge: 'Coming Soon',
+    status: 'soon',
+    bridgeFrom: 'Hindi / Hinglish',
+    tagline: 'Mumbai street talk, Pune vibes & Devanagari ease',
+    accent: 'from-amber-500 to-orange-500',
+  },
+  {
+    id: 'gujarati',
+    name: 'Gujarati',
+    nativeName: 'ગુજરાતી',
+    badge: 'Coming Soon',
+    status: 'soon',
+    bridgeFrom: 'Hindi / Hinglish',
+    tagline: 'Amdavad banter, business warmth & script bridge',
+    accent: 'from-emerald-500 to-teal-500',
+  },
+  {
+    id: 'tamil',
+    name: 'Tamil',
+    nativeName: 'தமிழ்',
+    badge: 'Coming Soon',
+    status: 'soon',
+    bridgeFrom: 'English / Hinglish',
+    tagline: 'Chennai everyday phrases & phonetic script map',
+    accent: 'from-pink-500 to-rose-500',
+  },
+]

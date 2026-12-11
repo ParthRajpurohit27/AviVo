@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070514" />
+    <meta name="background-color" content="#070514" />
+    <meta name="description" content="AviVo — Learn conversational Bengali through Hinglish logic, dual-script practice, and 3D interactive challenges." />
+
+    <!-- Android & iOS PWA install tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AviVo" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+
+    <!-- Clean readable fonts with Noto Sans Bengali & Devanagari fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>AviVo — Conversational Bengali via Hinglish</title>
+  </head>
+  <body style="background-color:#070514;color:#f1f5f9;margin:0;font-family:system-ui,sans-serif;" class="bg-[#070514] text-slate-100 antialiased selection:bg-violet-500/35 selection:text-white">
+    <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('root').innerHTML =
+          '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at top,#1a1047,#070514);">' +
+          '<div style="max-width:460px;background:rgba(15,10,40,0.88);border:1px solid rgba(167,139,250,0.3);border-radius:20px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6);">' +
+          '<h1 style="margin:0 0 10px;font-size:22px;color:#fff;">Open AviVo via Local Server</h1>' +
+          '<p style="margin:0 0 18px;font-size:14px;line-height:1.5;color:#cbd5e1;">Browsers block React/Vite ES modules over <code>file://</code>. Open the running app at <a href="http://localhost:5173" style="color:#a78bfa;font-weight:700;">http://localhost:5173</a> or run <code>npm.cmd run dev</code> inside the project folder.</p>' +
+          '<a href="http://localhost:5173" style="display:inline-block;padding:10px 20px;border-radius:12px;background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;text-decoration:none;font-weight:700;font-size:14px;">Launch http://localhost:5173</a>' +
+          '</div></div>';
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
