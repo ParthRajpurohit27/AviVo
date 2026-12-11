@@ -213,7 +213,7 @@ export default function JourneyMap({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: wIdx * 0.06, type: 'spring', stiffness: 230, damping: 24 }}
-              className={`relative rounded-3xl border p-4 sm:p-6 transition ${
+              className={`world-card-opt relative rounded-3xl border p-4 sm:p-6 transition-colors ${
                 isWorldUnlocked
                   ? 'obsidian-card-lite border-violet-400/25'
                   : 'border-white/10 bg-[#0A071E]/60 opacity-80'
@@ -297,7 +297,7 @@ export default function JourneyMap({
                       className={`relative z-10 flex flex-col items-center ${offsetCls}`}
                     >
                       {isCurrent && (
-                        <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-950 shadow-[0_0_16px_rgba(251,191,36,0.75)] animate-bounce">
+                        <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-950 shadow-[0_0_16px_rgba(251,191,36,0.75)]">
                           <Zap className="h-3 w-3 fill-slate-950" /> Start Here
                         </span>
                       )}
@@ -310,7 +310,7 @@ export default function JourneyMap({
                           playTapClick()
                           onStartLesson(lesson)
                         }}
-                        className={`group relative flex w-[250px] sm:w-[290px] items-center gap-3.5 rounded-2xl p-3.5 text-left transition-all ${
+                        className={`group relative flex w-[250px] sm:w-[290px] items-center gap-3.5 rounded-2xl p-3.5 text-left transition-transform ${
                           completed
                             ? 'tile-3d border border-emerald-400/40 bg-gradient-to-br from-[#17283D] to-[#111536]'
                             : unlocked

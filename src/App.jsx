@@ -166,17 +166,6 @@ export default function App() {
     })
   }
 
-  const handleManualSync = async () => {
-    if (!user || user.isDemo || !isSupabaseConfigured) return
-    setCloudSync({ status: 'syncing', error: '' })
-    const res = await syncCloudProgress(user.id, progress)
-    setCloudSync(
-      res.ok
-        ? { status: 'synced', error: '' }
-        : { status: 'error', error: res.error || 'Sync failed' }
-    )
-  }
-
   const handleDeductHeart = () => {
     persistUpdate((prev) => ({
       ...prev,
@@ -357,7 +346,6 @@ export default function App() {
         user={user}
         progress={progress}
         cloudSync={cloudSync}
-        onManualSync={handleManualSync}
         onDemoLogin={handleDemoLogin}
         onSignOut={handleSignOut}
       />

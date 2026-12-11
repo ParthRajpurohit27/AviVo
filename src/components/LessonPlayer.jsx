@@ -181,7 +181,7 @@ export default function LessonPlayer({
       : null
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#070514]/95 backdrop-blur-2xl overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#070514]/98 overflow-y-auto">
       <ParticleBurstCanvas active={finished} />
 
       {/* Top Bar */}
@@ -371,7 +371,9 @@ export default function LessonPlayer({
                     ) : (
                       selectedTiles.map((tile) => (
                         <motion.button
-                          layout
+                          initial={{ scale: 0.92, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ duration: 0.12 }}
                           key={tile.id}
                           type="button"
                           disabled={status !== 'idle'}

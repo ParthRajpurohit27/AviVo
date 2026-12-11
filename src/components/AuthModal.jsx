@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, Mail, Lock, User, Sparkles, LogOut, Cloud, HardDrive, RefreshCw } from 'lucide-react'
+import { X, Mail, Lock, User, Sparkles, LogOut, Cloud, HardDrive } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import { playTapClick } from '../utils/soundFx'
 
@@ -10,7 +10,6 @@ export default function AuthModal({
   user,
   progress,
   cloudSync = { status: 'idle', error: '' },
-  onManualSync,
   onDemoLogin,
   onSignOut,
 }) {
@@ -170,22 +169,6 @@ export default function AuthModal({
                       Make sure you ran the <code>user_progress</code> SQL in Supabase Dashboard.
                     </div>
                   </div>
-                )}
-
-                {isSupabaseConfigured && !user.isDemo && onManualSync && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playTapClick()
-                      onManualSync()
-                    }}
-                    className="mx-auto inline-flex items-center gap-1.5 rounded-lg border border-violet-400/25 bg-white/5 px-3 py-1 text-[11px] font-semibold text-violet-200 hover:bg-white/10"
-                  >
-                    <RefreshCw
-                      className={`h-3 w-3 ${cloudSync.status === 'syncing' ? 'animate-spin' : ''}`}
-                    />
-                    <span>Sync Now</span>
-                  </button>
                 )}
 
                 <div className="grid grid-cols-3 gap-2 pt-2 text-center">

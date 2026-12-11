@@ -47,7 +47,7 @@ export default function HeaderBar({
     SUPPORTED_LANGUAGES.find((l) => l.id === progress.active_language) || SUPPORTED_LANGUAGES[0]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-violet-400/15 bg-[#070514]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-violet-400/15 bg-[#070514]/95 md:bg-[#070514]/82 md:backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:px-5">
         {/* Left: Logo + Active Language Dropdown */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
